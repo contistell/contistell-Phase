@@ -7,7 +7,7 @@
 
 ## Context & Motivation
 
-Phase previously maintained disconnected export mechanisms: single-domain follow-graph export (phase-95) and world narrative export (phase-112). User data was scattered across disparate stores (JSON sidecars for profile, follows, notifications, market offers; SQLite WAL tables for signals, replies, and reactions; legal-consent ledgers). There was no unified cross-domain portability bundle, no cryptographic manifest, no Content-Disposition headers for direct user download, and crucially no third-party PII redaction for shared threads/replies/offers.
+contistell-Phase previously maintained disconnected export mechanisms: single-domain follow-graph export (phase-95) and world narrative export (phase-112). User data was scattered across disparate stores (JSON sidecars for profile, follows, notifications, market offers; SQLite WAL tables for signals, replies, and reactions; legal-consent ledgers). There was no unified cross-domain portability bundle, no cryptographic manifest, no Content-Disposition headers for direct user download, and crucially no third-party PII redaction for shared threads/replies/offers.
 
 ## Key Architectural Decisions
 

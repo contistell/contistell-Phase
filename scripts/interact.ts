@@ -13,7 +13,7 @@ const prompt = (q: string): Promise<string> => new Promise(r => {
   rl.question(chalk.gray('› ') + q, (a) => r(a || ''));
 });
 
-/** Banner PHASE: gris; bloque OPERATIONS completo en verde */
+/** Banner contistell-Phase: gris; bloque OPERATIONS completo en verde */
 const phaseBanner = chalk.gray;
 
 const BANNER_LINES = [
@@ -62,9 +62,9 @@ const menu = () => {
     '  │ 2. Check Balance    │ View token balance             │',
     '  │ 3. Read Protocol    │ View contract config           │',
     '  │ 4. Verify Solidity   │ Check if phased                 │',
-    '  │ 5. Execute Fusion   │ ✦ INITIATE PHASE ✦             │',
-    '  │ 6. Fetch User State │ View user phase data            │',
-    '  │ 7. Global Counter   │ Total phase transitions        │',
+    '  │ 5. Execute Fusion   │ ✦ INITIATE contistell-Phase ✦             │',
+    '  │ 6. Fetch User State │ View user contistell-Phase data            │',
+    '  │ 7. Global Counter   │ Total contistell-Phase transitions        │',
     '  │ 0. Exit             │ Close terminal                  │',
     '  └───────────────────────────────────────────────────────────┘',
   ];
@@ -150,7 +150,7 @@ async function verifySolidity() {
 }
 
 async function executeFusion() {
-  const loadingLine = '[ PHASE TRANSITION IN PROGRESS... ]';
+  const loadingLine = '[ contistell-Phase TRANSITION IN PROGRESS... ]';
 
   console.clear();
   printCentered(loadingLine, chalk.greenBright);
@@ -193,7 +193,7 @@ async function fetchUserState() {
   header();
   box([
     chalk.gray('USER: ') + chalk.green(ADMIN_ADDRESS.substring(0, 10) + '...'),
-    chalk.gray('DATA: ') + (stdout?.trim() ? chalk.green(stdout.trim()) : chalk.yellow('No phase data'))
+    chalk.gray('DATA: ') + (stdout?.trim() ? chalk.green(stdout.trim()) : chalk.yellow('No contistell-Phase data'))
   ], 50);
   await prompt('');
 }

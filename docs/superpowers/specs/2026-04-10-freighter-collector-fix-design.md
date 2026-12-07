@@ -5,7 +5,7 @@
 
 ## Problem
 
-PHASE NFTs are invisible in Freighter's Collectibles tab. Two root causes:
+contistell-Phase NFTs are invisible in Freighter's Collectibles tab. Two root causes:
 
 1. **"Collectible not found"** — Freighter calls `owner_of(token_id)` encoding `token_id` as `u32`. Our contract's `owner_of` takes `u64` → XDR type mismatch → simulation panics → Freighter shows "Collectible not found". Same issue with `token_uri`.
 

@@ -1,7 +1,7 @@
 /**
- * Script de despliegue del Phase Protocol
+ * Script de despliegue del contistell-Phase Protocol
  *
- * Este script despliega el contrato PHASE a Testnet
+ * Este script despliega el contrato contistell-Phase a Testnet
  */
 
 import { log, colors, runCommand, parseContractId, prompt, RPC_URL, REQUIRED_AMOUNT, TESTING_SECRET_KEY, getMockTokenId } from './utils.js';
@@ -16,7 +16,7 @@ const PHASE_CONTRACT_PATH = path.join(__dirname, '../contracts/phase-protocol/ta
 const OPTIMIZED_PATH = path.join(__dirname, '../contracts/phase-protocol/target/wasm32v1-none/release/phase_protocol.optimized.wasm');
 
 async function main() {
-  log.section('PHASE Protocol - Despliegue del Contrato');
+  log.section('contistell-Phase Protocol - Despliegue del Contrato');
 
   // Check if wasm file exists
   if (!fs.existsSync(PHASE_CONTRACT_PATH)) {
@@ -64,7 +64,7 @@ async function main() {
   }
 
   // Deploy
-  log.info(`Desplegando Phase Protocol a Testnet...`);
+  log.info(`Desplegando contistell-Phase Protocol a Testnet...`);
   log.info(`RPC: ${RPC_URL}`);
   log.info(`Admin: ${adminAddress}`);
   log.info(`Token: ${tokenAddress}`);
@@ -89,11 +89,11 @@ async function main() {
     process.exit(1);
   }
 
-  log.success(`Phase Protocol desplegado!`);
+  log.success(`contistell-Phase Protocol desplegado!`);
   log.info(`Contract ID: ${colors.green}${contractId}${colors.reset}`);
 
   // Initialize protocol
-  log.info('Inicializando Phase Protocol...');
+  log.info('Inicializando contistell-Phase Protocol...');
 
   const initResult = await runCommand(
     `stellar contract invoke --id ${contractId} ${sourceFlag} --network testnet --rpc-url ${RPC_URL} -- initialize --admin ${adminAddress} --token_address ${tokenAddress} --required_amount ${REQUIRED_AMOUNT} --protocol_treasury ${adminAddress}`
@@ -104,7 +104,7 @@ async function main() {
     process.exit(1);
   }
 
-  log.success('Phase Protocol inicializado correctamente');
+  log.success('contistell-Phase Protocol inicializado correctamente');
 
   // Update .env file
   const envPath = path.join(__dirname, '.env');
@@ -130,11 +130,11 @@ async function main() {
   log.success(`.env actualizado`);
 
   // Summary
-  log.section('Resumen del Despliegue - PHASE Protocol');
+  log.section('Resumen del Despliegue - contistell-Phase Protocol');
   console.log(`  Admin:             ${adminAddress}`);
   console.log(`  Token Autorizado:  ${tokenAddress}`);
   console.log(`  Cantidad Requerida: ${REQUIRED_AMOUNT} (${parseInt(REQUIRED_AMOUNT) / 10000000} tokens)`);
-  console.log(`  Phase Protocol ID: ${contractId}`);
+  console.log(`  contistell-Phase Protocol ID: ${contractId}`);
   console.log(`  Network:           Testnet`);
   console.log(`  `);
   console.log(`  ${colors.yellow}¡Ambos contratos listos para interactuar!${colors.reset}`);

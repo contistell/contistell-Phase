@@ -1,4 +1,4 @@
-# PHASE Technical Documentation
+# contistell-Phase Technical Documentation
 
 Professional technical specification for the current repository state.
 
@@ -12,7 +12,7 @@ Primary references:
 
 ## 1. System Summary
 
-PHASE is a Next.js + Soroban testnet application where:
+contistell-Phase is a Next.js + Soroban testnet application where:
 
 - creators register collections;
 - users pay PHASERLIQ and mint utility NFTs through settlement;
@@ -44,7 +44,7 @@ flowchart TB
   subgraph StellarTestnet
     RPC[Soroban RPC]
     Horizon[Horizon]
-    PhaseContract[PHASE contract]
+    PhaseContract[contistell-Phase contract]
     TokenContract[PHASERLIQ contract]
   end
 
@@ -337,7 +337,7 @@ state across serverless instances.
 
 Key constants:
 
-- `CONTRACT_ID` (PHASE protocol contract)
+- `CONTRACT_ID` (contistell-Phase protocol contract)
 - `TOKEN_ADDRESS` (PHASERLIQ contract)
 - `RPC_URL`, `HORIZON_URL`, `NETWORK_PASSPHRASE`
 
@@ -522,7 +522,7 @@ and collectively wrong. Findings and measurements are in `docs/spikes/`.
 ### Gated preview authorization (#227)
 
 ```
-signedPayload = SHA256("Phase SEP50" | networkPassphrase | contractId |
+signedPayload = SHA256("contistell-Phase SEP50" | networkPassphrase | contractId |
                        viewer | tokenId | exp | jti)
 signedBytes   = "Stellar Signed Message:\n" + "phase-viewer:v1:" + hex(signedPayload)
 ```
@@ -665,7 +665,7 @@ Flags: `phase-162` (SEP-10), `phase-163` (network), `phase-164` (age gate), `pha
 | Env | Scope | Purpose |
 |-----|-------|---------|
 | `SEP10_SERVER_SECRET` | server only | Signs SEP-10 challenge transactions. Never expose with `NEXT_PUBLIC_*`. |
-| `SEP10_HOME_DOMAIN` | server | Home domain bound into challenges (default `phase.app`). |
+| `SEP10_HOME_DOMAIN` | server | Home domain bound into challenges (default `contistell-Phase.app`). |
 | `SEP10_WEB_AUTH_DOMAIN` | server | Web auth domain (defaults to home domain). |
 | `STELLAR_NETWORK` | server + client | `testnet` (default) or `mainnet`. Selects the canonical passphrase. |
 | `STELLAR_NETWORK_PASSPHRASE` | server | Optional; must match `STELLAR_NETWORK` or startup resolution throws. |
@@ -689,7 +689,7 @@ Flag: `phase-166` (`NEXT_PUBLIC_FEATURE_PHASE_166` / `FEATURE_PHASE_166`). Defau
 
 Flag: `phase-167` (`NEXT_PUBLIC_FEATURE_PHASE_167` / `FEATURE_PHASE_167`). Default off. See `PROJECT_ARCHITECTURE.md` §10.
 
-- `lib/walletconnect-resilience.ts`: Configurable relay URL resolution, multi-chain target resolution (`stellar:testnet` and `stellar:pubnet`), session metadata persistence in localStorage (`@PHASE/wc_session_metadata`), chain-switch guard, and mobile deep-link return helpers.
+- `lib/walletconnect-resilience.ts`: Configurable relay URL resolution, multi-chain target resolution (`stellar:testnet` and `stellar:pubnet`), session metadata persistence in localStorage (`@contistell-Phase/wc_session_metadata`), chain-switch guard, and mobile deep-link return helpers.
 - `lib/stellar-wallet-kit.ts`: `WalletConnectModule` initialized with dynamic `relayUrl` and multi-chain array.
 - Components: `components/walletconnect-banner.tsx` displaying peer wallet connection status, relay state, and one-click session reconnect.
 - Routes: `POST /api/wallet/session` recording session lifecycle telemetry.
@@ -838,7 +838,7 @@ Flag: `phase-180` (`NEXT_PUBLIC_FEATURE_PHASE_180` / `FEATURE_PHASE_180`). Defau
 - `lib/analytics-warehouse.ts`: flat `WarehouseRow` (`table`, `ts`, `metric`, `value`, `status`, `wallet_fingerprint`) collected from the security-counter snapshot, distributor health history, and wash-excluded accepted-offer volume (`wash_flagged = 0`, matching `lib/wash-screening.ts` aggregates).
 - Redaction is unconditional: `redactWarehouseRow` fingerprints raw `G...` fields and rewrites wallet/secret-looking text in `metric`/`status`; it is idempotent (uses a fresh non-global regex because `WALLET_KEY_RE` is `/g` and `.test()` on it is stateful).
 - Manifest (`buildWarehouseManifest`): `phase-warehouse-export` 1.0.0, `generated_at`, `row_count`, sorted `tables`, `redacted: true`, `checksum` = sha256 over the rows-only NDJSON body (reproducible across formats; mirrored in `X-Warehouse-Checksum`).
-- Formats: NDJSON emits the manifest as line 1 then one row per line (`application/x-ndjson`); Parquet uses `hyparquet-writer`'s `parquetWriteBuffer` with typed columns and the manifest in `key_value_metadata` (`phase.schema_version`, `phase.checksum`, `phase.redacted`).
+- Formats: NDJSON emits the manifest as line 1 then one row per line (`application/x-ndjson`); Parquet uses `hyparquet-writer`'s `parquetWriteBuffer` with typed columns and the manifest in `key_value_metadata` (`contistell-Phase.schema_version`, `contistell-Phase.checksum`, `contistell-Phase.redacted`).
 - `GET /api/analytics/export?format=ndjson|parquet`: `checkAdminKey` fail-closed (401 unconfigured/denied), 400 on unknown format, `Content-Disposition` attachment, headers `X-Warehouse-Schema-Version` + `X-Warehouse-Checksum`.
 - Counters: `warehouse_export_runs`, `warehouse_records_redacted`, `warehouse_export_failed`.
 

@@ -85,7 +85,7 @@ can disagree with `opId`.
 | Contract-ID drift (seal → mint) | `get_config()` + the contract ID captured when the doc was created; a seal against a stale contract fails closed. |
 | CID/gateway drift | `lib/cid-verification.ts` verifies the sealed bytes; `token_uri?c=` keys the metadata cache. |
 | Issuer rotation | `resolvePhaserLiqClassicAsset()` for any classic asset in the seal path. |
-| Store failover | SQLite is local; on Vercel it is not shared across instances. A real multi-instance canvas needs a shared store (Turso/Postgres) before phase 2. Document this as a hard limit, not a bug. |
+| Store failover | SQLite is local; on Vercel it is not shared across instances. A real multi-instance canvas needs a shared store (Turso/Postgres) before contistell-Phase 2. Document this as a hard limit, not a bug. |
 | Upload failover | Use `uploadToIPFSWithFlag` / `uploadToIpfsWithRetry` (`lib/ipfs-upload-retry.ts`), not the legacy `uploadToIPFS` currently called by forge. |
 
 ## Q4 — Status-code taxonomy

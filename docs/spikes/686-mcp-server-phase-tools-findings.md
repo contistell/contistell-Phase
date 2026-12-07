@@ -1,4 +1,4 @@
-# Spike 686 — Model Context Protocol (MCP) Server for PHASE Tools Findings (Issue #549)
+# Spike 686 — Model Context Protocol (MCP) Server for contistell-Phase Tools Findings (Issue #549)
 
 ## What the issue claimed
 
@@ -8,7 +8,7 @@ The issue noted that agent integrations were fragmented across bespoke endpoints
 
 - Next.js route handlers served client UI needs with varying pagination, error shapes, and query parameters.
 - Autonomous LLM agents lacked a standard tool discovery and invocation interface.
-- No JSON-RPC 2.0 MCP interface existed for PHASE.
+- No JSON-RPC 2.0 MCP interface existed for contistell-Phase.
 
 ## The gap that was real
 

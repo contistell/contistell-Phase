@@ -20,7 +20,7 @@ import { ToastPriority, ToastQueue, type ToastEmitTarget } from "@/lib/toast-que
 
 const baseItem: ExploreItem = {
   tokenId: 1,
-  name: "Phase Artifact #1",
+  name: "contistell-Phase Artifact #1",
   image: "ipfs://bafybeigdyrzt5sfp7udm7hu76uh7y26nf3efuylqabf3oclgtqy55fbzdi",
   collectionId: null,
   ownerTruncated: "GAAAAA...AAAA",

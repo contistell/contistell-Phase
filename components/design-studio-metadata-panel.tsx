@@ -29,9 +29,9 @@ export function DesignStudioMetadataPanel({
   const mc = pickCopy(lang).studioMetadata
   const enabled = isFeatureEnabled("phase-258")
 
-  const [name, setName] = useState(initialMetadata?.name ?? "Phase Artifact #1")
+  const [name, setName] = useState(initialMetadata?.name ?? "contistell-Phase Artifact #1")
   const [description, setDescription] = useState(
-    initialMetadata?.description ?? "Created in PHASE Design Studio.",
+    initialMetadata?.description ?? "Created in contistell-Phase Design Studio.",
   )
   const [image, setImage] = useState(
     initialMetadata?.image ?? "https://www.phasee.xyz/og-phase.png",

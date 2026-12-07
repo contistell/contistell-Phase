@@ -26,7 +26,7 @@ function SwallowEmptyUnhandledRejections() {
         /* ignore */
       }
       if (process.env.NODE_ENV === "development") {
-        console.warn("[PHASE] Ignored promise rejection with empty reason (often wallet extension).")
+        console.warn("[contistell-Phase] Ignored promise rejection with empty reason (often wallet extension).")
       }
     }
     window.addEventListener("unhandledrejection", onRejection)

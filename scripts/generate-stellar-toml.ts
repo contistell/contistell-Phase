@@ -64,14 +64,14 @@ image = "${c.image}"
 VERSION = "${config.VERSION}"
 
 [DOCUMENTATION]
-ORG_NAME = "PHASE Protocol"
+ORG_NAME = "contistell-Phase Protocol"
 ORG_DESCRIPTION = "AI artifact minting gated by on-chain payment on Stellar Soroban"
-ORG_URL = "https://phase.site"
-ORG_OFFICIAL_EMAIL = "protocol@phase.site"
-ORG_SUPPORT_EMAIL = "support@phase.site"
+ORG_URL = "https://contistell-Phase.site"
+ORG_OFFICIAL_EMAIL = "protocol@contistell-Phase.site"
+ORG_SUPPORT_EMAIL = "support@contistell-Phase.site"
 
 [PRINCIPALS]
-name = "PHASE Protocol"
+name = "contistell-Phase Protocol"
 key_pair = "${config.SIGNING_KEY}"
 
 [FEDERATION_SERVER]
@@ -104,16 +104,16 @@ async function generateStellarToml(): Promise<void> {
     VERSION: "1.0.0",
     NETWORK_PASSPHRASE: networkPassphrase,
     HORIZON_URL: getenv("NEXT_PUBLIC_HORIZON_URL", "https://soroban-testnet.stellar.org"),
-    FEDERATION_SERVER: getenv("NEXT_PUBLIC_FEDERATION_SERVER", "https://phase.site/.well-known/stellar.toml"),
+    FEDERATION_SERVER: getenv("NEXT_PUBLIC_FEDERATION_SERVER", "https://contistell-Phase.site/.well-known/stellar.toml"),
     SIGNING_KEY: getenv("NEXT_PUBLIC_PHASE_PROTOCOL_ID"),
-    TRANSFER_SERVER: getenv("NEXT_PUBLIC_TRANSFER_SERVER", "https://phase.site/api/classic-liq"),
+    TRANSFER_SERVER: getenv("NEXT_PUBLIC_TRANSFER_SERVER", "https://contistell-Phase.site/api/classic-liq"),
     CURRENCIES: [
       {
         code: "PHASELQ",
         issuer: getenv("NEXT_PUBLIC_PHASER_TOKEN_ID"),
-        name: "PHASE Liquidity Token",
-        desc: "Testnet liquidity token for PHASE protocol settlement",
-        image: "https://phase.site/phaser-liq-token.png",
+        name: "contistell-Phase Liquidity Token",
+        desc: "Testnet liquidity token for contistell-Phase protocol settlement",
+        image: "https://contistell-Phase.site/phaser-liq-token.png",
       },
     ],
   }

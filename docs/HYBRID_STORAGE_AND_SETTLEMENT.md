@@ -1,6 +1,6 @@
 # Hybrid Storage and Settlement Boundaries
 
-This note records the current reliability boundaries for PHASE metadata publishing, payment settlement, and collaborative content updates. It is an implementation guide for incremental work, not a claim that a single provider or in-memory process is durable enough for production guarantees.
+This note records the current reliability boundaries for contistell-Phase metadata publishing, payment settlement, and collaborative content updates. It is an implementation guide for incremental work, not a claim that a single provider or in-memory process is durable enough for production guarantees.
 
 ## Current metadata path
 

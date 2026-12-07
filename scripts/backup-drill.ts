@@ -60,7 +60,7 @@ export async function runBackupDrill(opts: {
     console.log("[drill] local verify: ok")
 
     await restoreSnapshot(snapDir, restoreDir)
-    const restored = new DatabaseSync(path.join(restoreDir, "phase.sqlite3"), { readOnly: true })
+    const restored = new DatabaseSync(path.join(restoreDir, "contistell-Phase.sqlite3"), { readOnly: true })
     const parity = compareSources(sqliteParitySource(getDb()), sqliteParitySource(restored))
     restored.close()
     if (!parity.ok) {
@@ -131,7 +131,7 @@ export async function runBackupDrill(opts: {
         console.log(`[drill] off-box unsealed verify: ok (${unsealedManifest.files.length} sidecars)`)
 
         // Parity check on unsealed database
-        const offboxRestoredDb = new DatabaseSync(path.join(offboxScratchDir, "phase.sqlite3"), { readOnly: true })
+        const offboxRestoredDb = new DatabaseSync(path.join(offboxScratchDir, "contistell-Phase.sqlite3"), { readOnly: true })
         const offboxParity = compareSources(sqliteParitySource(getDb()), sqliteParitySource(offboxRestoredDb))
         offboxRestoredDb.close()
         if (!offboxParity.ok) {

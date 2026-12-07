@@ -30,7 +30,7 @@ export type StudioTool =
   | "text"
   | "select"
 
-/** Paleta “seguridad” PHASE: negros, grises, verdes, cianes */
+/** Paleta “seguridad” contistell-Phase: negros, grises, verdes, cianes */
 export const PHASE_STUDIO_PALETTE: readonly string[] = [
   "#000000",
   "#0a0a0a",

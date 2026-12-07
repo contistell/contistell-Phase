@@ -32,7 +32,7 @@ server-side grant that cannot be replayed** — was real and worth fixing.
 
 ```
 signedPayload = SHA256(
-  "Phase SEP50" | networkPassphrase | contractId | viewer | tokenId | exp | jti
+  "contistell-Phase SEP50" | networkPassphrase | contractId | viewer | tokenId | exp | jti
 )
 signedBytes   = "Stellar Signed Message:\n" + "phase-viewer:v1:" + hex(signedPayload)
 ```

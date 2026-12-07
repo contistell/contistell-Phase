@@ -7,7 +7,7 @@
 
 ## Context & Motivation
 
-Prior to this spike, event tracking in PHASE existed in three isolated, disconnected pockets:
+Prior to this spike, event tracking in contistell-Phase existed in three isolated, disconnected pockets:
 1. **Faucet funnel 5k-ring sidecar**: Kept only the last 5,000 happy-path stages (`viewed -> wallet_connected -> claim_started -> claim_signed -> claim_confirmed` + `claim_failed`) in an unindexed JSON sidecar with purely in-memory aggregation.
 2. **Notification store point state**: Maintained point state capped at 50 notifications per wallet with zero delivery lifecycle events or drop-off tracking.
 3. **Observability console logs**: Emitted per-request `correlationId` lines with unbounded JSON metadata, with no persistent indexing or join key connecting anonymous web traffic to on-chain wallet actions.

@@ -88,7 +88,7 @@ describe("phase-171 backup and DR snapshots", () => {
 
     await restoreSnapshot(snapDir, restoreDir)
     expect(JSON.parse(await readFile(path.join(restoreDir, "profile-follows.json"), "utf8"))).toEqual({ a: ["b"] })
-    const restored = new DatabaseSync(path.join(restoreDir, "phase.sqlite3"), { readOnly: true })
+    const restored = new DatabaseSync(path.join(restoreDir, "contistell-Phase.sqlite3"), { readOnly: true })
     expect((restored.prepare("SELECT COUNT(*) AS n FROM signals").get() as { n: number }).n).toBe(2)
     restored.close()
     expect(getSecurityCounter("backup_restore_completed")).toBe(1)

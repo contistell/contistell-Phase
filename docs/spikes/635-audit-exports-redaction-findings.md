@@ -7,7 +7,7 @@
 
 ## Context & Motivation
 
-Phase's moderation audit trail (`lib/moderation-audit.ts`) recorded actions (`takedown`, `restore`) with raw moderator wallets and signatures directly into `.data/signal-moderation-audit.json`. Reads through `GET /api/signals/[id]/moderate` were constrained to single signals, lacked pagination and date-range querying, required admin keys without distinction between internal operational staff and external regulatory oversight, and lacked multi-format downloads (NDJSON streaming, CSV). Most critically, there was no capability to export a compliance bundle with cryptographically pseudonymized wallet identities and stripped signatures for external regulators.
+contistell-Phase's moderation audit trail (`lib/moderation-audit.ts`) recorded actions (`takedown`, `restore`) with raw moderator wallets and signatures directly into `.data/signal-moderation-audit.json`. Reads through `GET /api/signals/[id]/moderate` were constrained to single signals, lacked pagination and date-range querying, required admin keys without distinction between internal operational staff and external regulatory oversight, and lacked multi-format downloads (NDJSON streaming, CSV). Most critically, there was no capability to export a compliance bundle with cryptographically pseudonymized wallet identities and stripped signatures for external regulators.
 
 ## Key Architectural Decisions
 

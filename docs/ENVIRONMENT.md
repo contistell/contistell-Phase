@@ -40,8 +40,8 @@ Feature flags follow the pattern `NEXT_PUBLIC_FEATURE_*` / `FEATURE_*` and accep
 | `TOKEN_CONTRACT_ID` |  | Legacy server alias for the token contract. |
 | `MOCK_TOKEN_ID` |  | Mock token contract used on testnet. |
 | `NEXT_PUBLIC_PHASER_LIQ_TOKEN_CONTRACT` |  | Client PHASELQ token contract override. |
-| `NEXT_PUBLIC_PHASE_PROTOCOL_ID` |  | PHASE protocol (NFT) contract. |
-| `PHASE_PROTOCOL_ID` |  | Server alias for the PHASE protocol contract. |
+| `NEXT_PUBLIC_PHASE_PROTOCOL_ID` |  | contistell-Phase protocol (NFT) contract. |
+| `PHASE_PROTOCOL_ID` |  | Server alias for the contistell-Phase protocol contract. |
 | `NEXT_PUBLIC_CLASSIC_LIQ_ASSET_CODE` |  | Classic PHASELQ asset code. |
 | `CLASSIC_LIQ_ASSET_CODE` |  | Server classic asset code. |
 | `NEXT_PUBLIC_CLASSIC_LIQ_ISSUER` |  | Classic PHASELQ issuer account. |
@@ -49,7 +49,7 @@ Feature flags follow the pattern `NEXT_PUBLIC_FEATURE_*` / `FEATURE_*` and accep
 | `SOROSWAP_FACTORY_CONTRACT_ID` |  | Soroswap factory contract. |
 | `SOROSWAP_EXPECTED_ROUTER_ID` |  | Pinned router ID; drift from it is flagged. |
 | `PHASE_PROD_CONTRACT_IDS` |  | Production contract IDs a preview must never point at. |
-| `PHASE_CONTRACT_CODE_HASH` |  | Expected WASM code hash of the PHASE protocol contract, checked at startup outside testnet when phase-271 is on (#729). |
+| `PHASE_CONTRACT_CODE_HASH` |  | Expected WASM code hash of the contistell-Phase protocol contract, checked at startup outside testnet when phase-271 is on (#729). |
 | `PHASE_PROD_ISSUER` |  | Production issuer account a preview must never resolve to. |
 
 ## signing
@@ -148,7 +148,7 @@ Feature flags follow the pattern `NEXT_PUBLIC_FEATURE_*` / `FEATURE_*` and accep
 | `MERCURY_API_KEY` | **secret** | Mercury API key. |
 | `MERCURY_REST_URL` |  | Mercury Classic REST endpoint. |
 | `SOROSWAP_API_URL` |  | Soroswap quote API. |
-| `PHASE_INDEXER_BASE_URL` |  | PHASE indexer base URL. |
+| `PHASE_INDEXER_BASE_URL` |  | contistell-Phase indexer base URL. |
 | `PHASE_OWNER_TOKENS_ENDPOINT` |  | Endpoint listing tokens per owner. |
 | `PHASE_API_BASE_URL` |  | Base URL for server-to-server API calls. |
 | `FAUCET_RATE_LIMIT_REDIS_URL` | **secret** | Redis URL for the faucet rate limiter. |

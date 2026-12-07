@@ -7,7 +7,7 @@
 
 ## Context & Motivation
 
-PHASE had no leaderboard, and any naive points table would have been gameable three ways at once: burst campaigns (post a year of points in an hour), counterparty concentration (ring-trading one partner), and fresh sybil wallets farming at full value. Existing anti-abuse modules scored wallets (`lib/sybil-resistance.ts`) and flagged wash patterns (`lib/wash-trading.ts`), but nothing fed those signals into a ranking, and nothing decayed stale activity.
+contistell-Phase had no leaderboard, and any naive points table would have been gameable three ways at once: burst campaigns (post a year of points in an hour), counterparty concentration (ring-trading one partner), and fresh sybil wallets farming at full value. Existing anti-abuse modules scored wallets (`lib/sybil-resistance.ts`) and flagged wash patterns (`lib/wash-trading.ts`), but nothing fed those signals into a ranking, and nothing decayed stale activity.
 
 ## Key Architectural Decisions
 

@@ -2,7 +2,7 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** Make PHASE NFTs appear correctly in Freighter's Collectibles tab by fixing the `u32`/`u64` type mismatch in `owner_of`, `token_uri`, and `token_metadata`, and resolving the image mismatch in `token_metadata`.
+**Goal:** Make contistell-Phase NFTs appear correctly in Freighter's Collectibles tab by fixing the `u32`/`u64` type mismatch in `owner_of`, `token_uri`, and `token_metadata`, and resolving the image mismatch in `token_metadata`.
 
 **Architecture:** Change the three public SEP-50 functions to accept `u32` (what Freighter sends), keep `_u64` aliases for backwards compat, fix image resolution in `token_metadata`, redeploy contract, update TypeScript callers to use `u32`.
 
@@ -38,7 +38,7 @@ Find and replace the two existing functions (around line 899–914):
             .get::<DataKey, Address>(&DataKey::TokenOwner(token_id as u64))
         {
             Some(a) => a,
-            None => panic!("Phase NFT: invalid token id"),
+            None => panic!("contistell-Phase NFT: invalid token id"),
         }
     }
 
@@ -61,7 +61,7 @@ Find and replace (around line 1121–1137):
             .get::<DataKey, Address>(&DataKey::TokenOwner(token_id as u64))
             .is_none()
         {
-            panic!("Phase NFT: invalid token id");
+            panic!("contistell-Phase NFT: invalid token id");
         }
         build_metadata_token_uri(&env, token_id as u64)
     }
@@ -85,7 +85,7 @@ Find and replace (around line 1140–1165):
             .get::<DataKey, Address>(&DataKey::TokenOwner(token_id as u64))
             .is_none()
         {
-            panic!("Phase NFT: invalid token id");
+            panic!("contistell-Phase NFT: invalid token id");
         }
         let name = build_token_display_name(&env, token_id as u64);
         let phase_level = Self::get_phase_level(env.clone(), token_id as u64);
@@ -347,13 +347,13 @@ If `token_metadata_json_align` is still failing, verify that `resolve_image_to_h
 4. Enter:
    - Contract ID: `CNEW_CONTRACT_ID` (from .env.local)
    - Token ID: `1`
-5. Expected: NFT appears with name "Phase Artifact #1" and the collection image
+5. Expected: NFT appears with name "contistell-Phase Artifact #1" and the collection image
 
 - [ ] **Step 4: Commit final state**
 
 ```bash
 git add .
-git commit -m "feat(freighter): PHASE NFTs visible in Freighter collector — SEP-50 u32 fix complete"
+git commit -m "feat(freighter): contistell-Phase NFTs visible in Freighter collector — SEP-50 u32 fix complete"
 ```
 
 ---

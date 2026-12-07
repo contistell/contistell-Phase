@@ -1,10 +1,10 @@
 # Spike 646 — EVM Bridge Design with Lock/Mint + Attestations
 
 ## Objective
-Design (spike only) an EVM ↔ Stellar bridge for PHASE NFTs with lock/mint mechanics and cryptographic attestations.
+Design (spike only) an EVM ↔ Stellar bridge for contistell-Phase NFTs with lock/mint mechanics and cryptographic attestations.
 
 ## Background
-PHASE currently lives on Stellar Soroban. This spike explores cross-chain interoperability with EVM chains (Ethereum, Polygon, etc.) while maintaining Stellar as the source of truth.
+contistell-Phase currently lives on Stellar Soroban. This spike explores cross-chain interoperability with EVM chains (Ethereum, Polygon, etc.) while maintaining Stellar as the source of truth.
 
 ## Architecture
 ### Lock/Mint Model
@@ -25,7 +25,7 @@ PHASE currently lives on Stellar Soroban. This spike explores cross-chain intero
 3. Event: `BridgeLocked { token_id, evm_chain, escrow_id }`
 4. Event: `BridgeReleased { token_id, escrow_id }`
 
-## EVM Contract (Research Phase)
+## EVM Contract (Research contistell-Phase)
 - Wrapping contract for ERC-721 representation
 - Attestation verification logic
 - Burn/release trigger

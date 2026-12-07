@@ -7,7 +7,7 @@
 
 ## Context & Motivation
 
-PHASE already emitted the raw signals — market volume, process counters, distributor balances — and already had an alert transport (`lib/webhook-alerts.ts`: Discord/Telegram/Slack/generic with a 15-minute dedup), but nothing compared current values to history. A volume pump, a counter spinning out of control or a balance draining would only be noticed by a human reading dashboards.
+contistell-Phase already emitted the raw signals — market volume, process counters, distributor balances — and already had an alert transport (`lib/webhook-alerts.ts`: Discord/Telegram/Slack/generic with a 15-minute dedup), but nothing compared current values to history. A volume pump, a counter spinning out of control or a balance draining would only be noticed by a human reading dashboards.
 
 ## Key Architectural Decisions
 

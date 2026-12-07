@@ -6,7 +6,7 @@ use soroban_sdk::{
 
 mod economy;
 
-/// Errores del protocolo PHASE
+/// Errores del protocolo contistell-Phase
 #[contracterror]
 #[derive(Copy, Clone, Debug, Eq, PartialEq, PartialOrd, Ord)]
 pub enum PhaseError {
@@ -66,7 +66,7 @@ pub struct CollectionSettings {
     pub image_uri: String,
 }
 
-/// Estado PHASE — NFT por (usuario, colección).
+/// Estado contistell-Phase — NFT por (usuario, colección).
 #[contracttype]
 pub struct PhaseState {
     pub token_id: u64,
@@ -475,7 +475,7 @@ fn bytes_to_bounded_string(env: &Env, b: &Bytes, max: usize) -> String {
     String::from_bytes(env, &buf[..take])
 }
 
-/// `name` alineado con [lib/phase-nft-metadata-build.ts] (colección > 0 + nombre o "Phase").
+/// `name` alineado con [lib/phase-nft-metadata-build.ts] (colección > 0 + nombre o "contistell-Phase").
 fn build_token_display_name(env: &Env, token_id: u64) -> String {
     let col_id_opt: Option<u64> = env.storage().persistent().get(&DataKey::TokenCollection(token_id));
     let mut acc = Bytes::from_slice(env, b"");
@@ -490,16 +490,16 @@ fn build_token_display_name(env: &Env, token_id: u64) -> String {
                     if settings.name.len() > 0 {
                         settings.name
                     } else {
-                        String::from_str(env, "Phase")
+                        String::from_str(env, "contistell-Phase")
                     }
                 } else {
-                    String::from_str(env, "Phase")
+                    String::from_str(env, "contistell-Phase")
                 };
             append_soroban_str_to_bytes(&mut acc, &coll_name);
             append_literal_to_bytes(&mut acc, b" Artifact #");
         }
         _ => {
-            append_literal_to_bytes(&mut acc, b"Phase Artifact #");
+            append_literal_to_bytes(&mut acc, b"contistell-Phase Artifact #");
         }
     }
     let suf = u64_to_dec_string(env, token_id);
@@ -507,14 +507,14 @@ fn build_token_display_name(env: &Env, token_id: u64) -> String {
     bytes_to_bounded_string(env, &acc, 256)
 }
 
-/// `description` alineado con el JSON off-chain (nivel PHASE opcional).
+/// `description` alineado con el JSON off-chain (nivel contistell-Phase opcional).
 fn build_metadata_description_string(env: &Env, phase_level: Option<String>) -> String {
     let base = String::from_str(env, "Forged on Soroban via x402 AI Protocol");
     match phase_level {
         Some(pl) if pl.len() > 0 => {
             let mut acc = Bytes::from_slice(env, b"");
             append_soroban_str_to_bytes(&mut acc, &base);
-            append_literal_to_bytes(&mut acc, b" \xC2\xB7 PHASE level ");
+            append_literal_to_bytes(&mut acc, b" \xC2\xB7 contistell-Phase level ");
             append_soroban_str_to_bytes(&mut acc, &pl);
             bytes_to_bounded_string(env, &acc, 512)
         }
@@ -898,7 +898,7 @@ impl PhaseProtocol {
         Ok(new_id)
     }
 
-    /// x402 settle. `collection_id == 0`: legado, fondos en contrato. `collection_id > 0`: 95% creador, 5% tesorería PHASE.
+    /// x402 settle. `collection_id == 0`: legado, fondos en contrato. `collection_id > 0`: 95% creador, 5% tesorería contistell-Phase.
     pub fn settle(
         env: Env,
         user: Address,
@@ -1097,7 +1097,7 @@ impl PhaseProtocol {
         count
     }
 
-    /// Tope de serie para monitor de escasez en UI (constante del protocolo PHASE).
+    /// Tope de serie para monitor de escasez en UI (constante del protocolo contistell-Phase).
     pub fn get_collection_supply_cap(_env: Env, _collection_id: u64) -> u64 {
         10_000u64
     }
@@ -1185,12 +1185,12 @@ impl PhaseProtocol {
 
     /// Colección (Freighter / SEP-0050 / SEP-41 metadata): lectura on-chain sin estado.
     pub fn name(env: Env) -> String {
-        String::from_str(&env, "Phase Artifact")
+        String::from_str(&env, "contistell-Phase Artifact")
     }
 
     /// Símbolo corto del NFT de utilidad (Freighter collectibles).
     pub fn symbol(env: Env) -> String {
-        String::from_str(&env, "PHASE")
+        String::from_str(&env, "contistell-Phase")
     }
 
     // --- FUNCIONES ESTÁNDAR SEP-41 REQUERIDAS POR FREIGHTER ---
@@ -1243,7 +1243,7 @@ impl PhaseProtocol {
             .get::<DataKey, Address>(&DataKey::TokenOwner(token_id as u64))
         {
             Some(a) => a,
-            None => panic!("Phase NFT: invalid token id"),
+            None => panic!("contistell-Phase NFT: invalid token id"),
         }
     }
 
@@ -1325,7 +1325,7 @@ impl PhaseProtocol {
         Ok(())
     }
 
-    /// Transfiere el NFT de utilidad PHASE a otra cuenta. El pago en PHASER_LIQ se acuerda P2P;
+    /// Transfiere el NFT de utilidad contistell-Phase a otra cuenta. El pago en PHASER_LIQ se acuerda P2P;
     /// esta llamada solo mueve la propiedad on-chain (`TokenOwner` + `UserPhase`).
     pub fn transfer_phase_nft(env: Env, from: Address, to: Address, token_id: u64) -> Result<(), PhaseError> {
         from.require_auth();
@@ -1438,7 +1438,7 @@ impl PhaseProtocol {
             .get::<DataKey, Address>(&DataKey::TokenOwner(token_id))
             .is_none()
         {
-            panic!("Phase NFT: invalid token id");
+            panic!("contistell-Phase NFT: invalid token id");
         }
         get_approved_valid(&env, token_id)
     }
@@ -1463,7 +1463,7 @@ impl PhaseProtocol {
             .get::<DataKey, Address>(&DataKey::TokenOwner(token_id as u64))
             .is_none()
         {
-            panic!("Phase NFT: invalid token id");
+            panic!("contistell-Phase NFT: invalid token id");
         }
         build_metadata_token_uri(&env, token_id as u64)
     }
@@ -1482,7 +1482,7 @@ impl PhaseProtocol {
             .get::<DataKey, Address>(&DataKey::TokenOwner(token_id as u64))
             .is_none()
         {
-            panic!("Phase NFT: invalid token id");
+            panic!("contistell-Phase NFT: invalid token id");
         }
         let name = build_token_display_name(&env, token_id as u64);
         let phase_level = Self::get_phase_level(env.clone(), token_id as u64);

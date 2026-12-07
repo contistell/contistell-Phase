@@ -30,7 +30,7 @@ describe("bounded request bodies", () => {
     const previousFlag = process.env.FEATURE_PHASE_264
     process.env.FEATURE_PHASE_264 = "1"
     try {
-      const request = new NextRequest("https://phase.test/api/profile", {
+      const request = new NextRequest("https://contistell-Phase.test/api/profile", {
         method: "POST",
         body: "x".repeat(1024 * 1024 + 1),
       })

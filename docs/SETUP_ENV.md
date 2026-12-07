@@ -1,4 +1,4 @@
-# Configuración de Entorno PHASE
+# Configuración de Entorno contistell-Phase
 
 Esta guía te ayuda a configurar correctamente las variables de entorno para evitar errores comunes.
 
@@ -61,7 +61,7 @@ cp .env.local.example .env.local
 ### 2. Configurar Contratos Soroban
 
 ```bash
-# Desplegar el contrato PHASE (NFT)
+# Desplegar el contrato contistell-Phase (NFT)
 stellar contract deploy --wasm phase_protocol.wasm --network testnet
 # → Guarda el Contract ID (C...) como NEXT_PUBLIC_PHASE_PROTOCOL_ID
 
@@ -97,7 +97,7 @@ Este comando verifica:
 # Contract ID del token PHASELQ (Soroban)
 NEXT_PUBLIC_PHASER_TOKEN_ID=C...
 
-# Contract ID del protocolo PHASE (Soroban)
+# Contract ID del protocolo contistell-Phase (Soroban)
 NEXT_PUBLIC_PHASE_PROTOCOL_ID=C...
 ```
 
@@ -136,7 +136,7 @@ npm run classic:issuer-to-distributor
 # Configurar home_domain del issuer
 npm run set:issuer-home-domain
 
-# Setup completo de PHASE v2
+# Setup completo de contistell-Phase v2
 npm run setup:phase-v2
 ```
 

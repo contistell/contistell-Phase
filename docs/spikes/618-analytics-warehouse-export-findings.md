@@ -7,7 +7,7 @@
 
 ## Context & Motivation
 
-PHASE had export paths for individual domains (portability bundles, moderation audits, tax CSV, world markdown) but no aggregate analytics extract, no columnar format for warehouse loaders, and no single schema version consumers could pin. Analysts were left scraping sidecars. The repo also had zero Parquet support and no data-frame dependency.
+contistell-Phase had export paths for individual domains (portability bundles, moderation audits, tax CSV, world markdown) but no aggregate analytics extract, no columnar format for warehouse loaders, and no single schema version consumers could pin. Analysts were left scraping sidecars. The repo also had zero Parquet support and no data-frame dependency.
 
 ## Key Architectural Decisions
 
@@ -17,7 +17,7 @@ PHASE had export paths for individual domains (portability bundles, moderation a
 
 2. **One manifest, two formats**:
    - NDJSON: manifest line first (`schema`, `version`, `row_count`, `tables`, `checksum`), then one row per line — the shape `streamWorldExportNdjson` established.
-   - Parquet: `hyparquet-writer` (the repo's first data-format dependency, chosen over hand-rolling Thrift page encoding) writes typed columns with the same manifest in `key_value_metadata` (`phase.schema_version`, `phase.checksum`, `phase.redacted`).
+   - Parquet: `hyparquet-writer` (the repo's first data-format dependency, chosen over hand-rolling Thrift page encoding) writes typed columns with the same manifest in `key_value_metadata` (`contistell-Phase.schema_version`, `contistell-Phase.checksum`, `contistell-Phase.redacted`).
    - The checksum (`warehouseRowsChecksum`) hashes rows only, so it is reproducible regardless of format; it is mirrored in the `X-Warehouse-Checksum` response header.
 
 3. **Redaction is unconditional**:

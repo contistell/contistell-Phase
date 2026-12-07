@@ -1,5 +1,5 @@
 /**
- * Script de diagnóstico para verificar la configuración de PHASE
+ * Script de diagnóstico para verificar la configuración de contistell-Phase
  * Uso: npm run diagnose o npx tsx diagnose-env.ts (desde la raíz del repo)
  */
 
@@ -32,7 +32,7 @@ import {
 } from "@/lib/feature-flags"
 
 console.log("=".repeat(70))
-console.log("DIAGNÓSTICO DE CONFIGURACIÓN PHASE")
+console.log("DIAGNÓSTICO DE CONFIGURACIÓN contistell-Phase")
 console.log("=".repeat(70))
 
 // 1. Validación general y esquemas Zod (server vs client)
@@ -64,7 +64,7 @@ if (validation.valid) {
 // 2. Verificación de Contract IDs
 console.log("\n🔍 Verificación de Contract IDs:")
 console.log(`   TOKEN_ADDRESS (PHASELQ): ${TOKEN_ADDRESS}`)
-console.log(`   CONTRACT_ID (PHASE):       ${CONTRACT_ID}`)
+console.log(`   CONTRACT_ID (contistell-Phase):       ${CONTRACT_ID}`)
 
 // Verificar que no sean cuentas G...
 const tokenDiagnostic = getPhaserLiqDiagnostic(TOKEN_ADDRESS)

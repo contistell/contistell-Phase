@@ -1,12 +1,12 @@
 #!/bin/bash
 
-# PHASE Protocol - Build Script
+# contistell-Phase Protocol - Build Script
 # Compila y optimiza ambos contratos Soroban
 
 set -e
 
 echo "╔═══════════════════════════════════════════════════════════╗"
-echo "║   PHASE Protocol - Build & Deploy Preparation Script      ║"
+echo "║   contistell-Phase Protocol - Build & Deploy Preparation Script      ║"
 echo "╚═══════════════════════════════════════════════════════════╝"
 echo ""
 
@@ -67,18 +67,18 @@ fi
 echo "${GREEN}✓${NC} Mock Token optimizado"
 
 echo ""
-echo "${CYAN}Compilando Phase Protocol...${NC}"
+echo "${CYAN}Compilando contistell-Phase Protocol...${NC}"
 cd ../phase-protocol
 cargo build --target wasm32-unknown-unknown --release
 
 if [ ! -f "target/wasm32-unknown-unknown/release/phase_protocol.wasm" ]; then
-    echo "${RED}Error: No se pudo compilar Phase Protocol${NC}"
+    echo "${RED}Error: No se pudo compilar contistell-Phase Protocol${NC}"
     exit 1
 fi
-echo "${GREEN}✓${NC} Phase Protocol compilado"
+echo "${GREEN}✓${NC} contistell-Phase Protocol compilado"
 
 echo ""
-echo "${CYAN}Optimizando Phase Protocol...${NC}"
+echo "${CYAN}Optimizando contistell-Phase Protocol...${NC}"
 stellar contract optimize \
     --wasm target/wasm32-unknown-unknown/release/phase_protocol.wasm \
     --wasm-out target/wasm32-unknown-unknown/release/phase_protocol.optimized.wasm
@@ -88,7 +88,7 @@ if [ ! -f "target/wasm32-unknown-unknown/release/phase_protocol.optimized.wasm" 
     cp target/wasm32-unknown-unknown/release/phase_protocol.wasm \
        target/wasm32-unknown-unknown/release/phase_protocol.optimized.wasm
 fi
-echo "${GREEN}✓${NC} Phase Protocol optimizado"
+echo "${GREEN}✓${NC} contistell-Phase Protocol optimizado"
 
 echo ""
 echo "${GREEN}╔═══════════════════════════════════════════════════════════╗${NC}"

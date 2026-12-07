@@ -29,10 +29,10 @@ async function testCidValidation() {
 }
 
 async function testSha256() {
-  const hex = sha256Hex(Buffer.from("phase"))
+  const hex = sha256Hex(Buffer.from("contistell-Phase"))
   assert.match(hex, /^[a-f0-9]{64}$/)
-  assert.equal(verifyBytesIntegrity(Buffer.from("phase"), hex), true)
-  assert.equal(verifyBytesIntegrity(Buffer.from("phase"), "0".repeat(64)), false)
+  assert.equal(verifyBytesIntegrity(Buffer.from("contistell-Phase"), hex), true)
+  assert.equal(verifyBytesIntegrity(Buffer.from("contistell-Phase"), "0".repeat(64)), false)
   console.log("✓ sha256 & verify")
 }
 

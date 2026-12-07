@@ -10,7 +10,7 @@ Enable external systems (rollups, sidechains, other L1s) to verify messages/proo
 
 ### Message Flow
 ```
-External System                 Stellar                    PHASE App
+External System                 Stellar                    contistell-Phase App
     │                              │                          │
     ├─ Submit proof/attestation ──▶│                          │
     │                          Store in ledger entry           │
@@ -39,7 +39,7 @@ External System                 Stellar                    PHASE App
 - Configurable per-chain verification rules
 
 ### Integration Points
-- **PHASE App**: Query `/api/verify-proof?msg_id=...` to check status
+- **contistell-Phase App**: Query `/api/verify-proof?msg_id=...` to check status
 - **External Systems**: Call Soroban contract directly or via relay adapter
 - **Validators**: Monitor events and sign off on proofs
 

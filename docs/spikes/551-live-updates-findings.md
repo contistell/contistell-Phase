@@ -14,14 +14,14 @@ memory.
 
 The spike should be split:
 
-1. **Phase 1 (safe):** same-origin SSE for public channels
+1. **contistell-Phase 1 (safe):** same-origin SSE for public channels
    (`signals:global`, `market:public`) + a signed, HttpOnly cookie for private
    channels. In-process hub only, explicitly documented as single-instance.
-2. **Phase 2 (correct):** an external fanout adapter (Ably/Pusher, or a hosted
+2. **contistell-Phase 2 (correct):** an external fanout adapter (Ably/Pusher, or a hosted
    Redis with a streaming bridge) so every instance publishes to the same bus.
    The server secret stays server-side; the browser gets a scoped token, never
    `MERCURY_JWT` or `PHASE_ADMIN_KEY`.
-3. **Phase 3 (optional):** presence, typing, live cursors. Not required for the
+3. **contistell-Phase 3 (optional):** presence, typing, live cursors. Not required for the
    feed.
 
 ## What the brief claimed vs. what the code actually does
@@ -167,8 +167,8 @@ SSE-specific semantics:
 
 ## Q5 — Migration and rollback
 
-- **No schema change required for phase 1.** The in-process hub is memory only.
-- Phase 2 adds an additive `live_events` table (or provider retention) for
+- **No schema change required for contistell-Phase 1.** The in-process hub is memory only.
+- contistell-Phase 2 adds an additive `live_events` table (or provider retention) for
   `Last-Event-ID` replay; `CREATE TABLE IF NOT EXISTS`, indexed on
   `(channel, seq)`.
 - Notification fanout must become atomic before live delivery:
@@ -256,11 +256,11 @@ export const maxDuration = 300;
 
 ## Risks / non-goals / estimate
 
-- **Risk:** serverless fanout is the whole problem. Do not ship phase 1 as
+- **Risk:** serverless fanout is the whole problem. Do not ship contistell-Phase 1 as
   "real-time" if the deployment runs more than one instance.
 - **Risk:** private channels on unauthenticated reads turn into a wallet IDOR.
   Fix auth first.
 - **Risk:** event payloads leak private notification text into a public channel.
   Use projections, not store rows.
-- **Non-goal:** presence/typing/cursors in phase 1; mainnet; replacing SQLite.
+- **Non-goal:** presence/typing/cursors in contistell-Phase 1; mainnet; replacing SQLite.
 - **Estimate:** 1 w transport/auth, 1–2 w store hooks + UI, 1 w fanout/hardening.

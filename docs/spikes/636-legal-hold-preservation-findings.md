@@ -7,7 +7,7 @@
 
 ## Context & Motivation
 
-Phase previously lacked a legal preservation / WORM (Write-Once-Read-Many) engine. Standard operational flows were hold-ignorant: signal takedowns, unmoderated restores, marketplace listing cancellations, profile overwrites, and notification state changes proceeded without checking whether an active legal investigation was in progress. While moderation audit logs were append-only in practice, they lacked tamper-evident immutability flags and retention clocks. Furthermore, in-memory or single-writer sidecars meant that a hold had to propagate and be enforced across instances and downstream deletion paths.
+contistell-Phase previously lacked a legal preservation / WORM (Write-Once-Read-Many) engine. Standard operational flows were hold-ignorant: signal takedowns, unmoderated restores, marketplace listing cancellations, profile overwrites, and notification state changes proceeded without checking whether an active legal investigation was in progress. While moderation audit logs were append-only in practice, they lacked tamper-evident immutability flags and retention clocks. Furthermore, in-memory or single-writer sidecars meant that a hold had to propagate and be enforced across instances and downstream deletion paths.
 
 ## Key Architectural Decisions
 

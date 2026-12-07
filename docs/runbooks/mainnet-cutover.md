@@ -1,6 +1,6 @@
 # Mainnet Cutover Runbook
 
-This document specifies the operational procedure for transitioning PHASE from Stellar testnet to mainnet under feature flag `phase-238` (Issue #689).
+This document specifies the operational procedure for transitioning contistell-Phase from Stellar testnet to mainnet under feature flag `phase-238` (Issue #689).
 
 ## Prerequisites & Dual-Authorization Gates
 

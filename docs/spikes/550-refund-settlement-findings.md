@@ -69,7 +69,7 @@ amount >= collection price / global price      lib.rs:723-726
 transfer user -> contract                      lib.rs:736
 if collection_id > 0: 95% -> creator, 5% -> treasury   lib.rs:738-760
 write PaymentRecord{settled:true}              lib.rs:762-773
-mint NFT on first phase, else add energy       lib.rs:775-827
+mint NFT on first contistell-Phase, else add energy       lib.rs:775-827
 emit x402_settled(invoice_id, amount)          lib.rs:829-832
 ```
 
@@ -88,7 +88,7 @@ fund (Friendbot) -> trustline -> settle(collection) -> mint
   -> index refund event -> UI shows REFUNDED and hides the artifact
 ```
 
-Minimum viable version (phase 1, only safe on new collections):
+Minimum viable version (contistell-Phase 1, only safe on new collections):
 
 1. **Contract**: `settle` holds 100% in the contract for
    `SETTLEMENT_HOLD_SECONDS` (proposed 7 days) and records a claimable balance
@@ -296,7 +296,7 @@ Do not change the discriminant order of `DataKey` or `PhaseError`. Append.
 | Option | Buyer keeps NFT? | Exploit | Recommendation |
 |---|---|---|---|
 | Burn on refund | No | Requires a new admin burn; must handle already-transferred tokens. | Only with payer auth + owner check; never unilateral. |
-| Return to issuer/custodian | No | Requires payer auth; fails if the NFT was transferred. | **Recommended** for phase 1. |
+| Return to issuer/custodian | No | Requires payer auth; fails if the NFT was transferred. | **Recommended** for contistell-Phase 1. |
 | Leave with buyer | Yes | Buy → refund → keep NFT = free mint. | Only as an explicitly loss-bearing treasury policy, with deny-list and no repeat refunds. |
 
 ## File-by-file invariant map

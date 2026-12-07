@@ -1,4 +1,4 @@
-# PHASE — Explore, Legibility & README Design
+# contistell-Phase — Explore, Legibility & README Design
 
 **Date:** 2026-04-11  
 **Branch:** feature/wallet-kit  
@@ -9,7 +9,7 @@
 ## 1. Explore Page (`/explore`)
 
 ### Goal
-A public, read-only gallery of every NFT minted on PHASE — community browse mode. All NFTs shown with watermark since the viewer is never the owner.
+A public, read-only gallery of every NFT minted on contistell-Phase — community browse mode. All NFTs shown with watermark since the viewer is never the owner.
 
 ### Architecture
 
@@ -72,11 +72,11 @@ No component changes needed — this fixes rendering at the CSS level.
 ## 3. README Rewrite
 
 ### Goal
-Professional GitHub README that describes PHASE as a real product, not a dev project.
+Professional GitHub README that describes contistell-Phase as a real product, not a dev project.
 
 ### Structure
 1. **Header** — project name, one-liner, badges (testnet, Next.js, Soroban)
-2. **What is PHASE** — NFT protocol on Stellar/Soroban, x402 AI-to-NFT pipeline
+2. **What is contistell-Phase** — NFT protocol on Stellar/Soroban, x402 AI-to-NFT pipeline
 3. **How it works** — user flow: Forge → x402 settlement → Soroban mint → Collect → Trade
 4. **Architecture** — stack table: Next.js 14, Soroban contracts, Stellar Wallet Kit, x402, SEP-50
 5. **Mercury** — explain Mercury Classic as the indexing layer: how we use it to scan token ownership efficiently without iterating all IDs via RPC

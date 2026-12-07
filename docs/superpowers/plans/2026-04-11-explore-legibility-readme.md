@@ -171,7 +171,7 @@ export async function GET(request: NextRequest) {
     try { ownerBase = extractBaseAddress(owner) } catch { /* keep raw */ }
     return {
       tokenId: id,
-      name: meta?.name ?? `Phase Artifact #${id}`,
+      name: meta?.name ?? `contistell-Phase Artifact #${id}`,
       image: meta?.image ?? "",
       collectionId: meta?.collectionId ?? null,
       ownerTruncated: truncateAddress(ownerBase),
@@ -286,7 +286,7 @@ export default function ExplorePage() {
           </Link>
         </div>
         <span className="text-center text-[10px] font-bold uppercase tracking-[0.28em] text-cyan-200">
-          ◈ PHASE · {isEs ? "EXPLORAR" : "EXPLORE"}
+          ◈ contistell-Phase · {isEs ? "EXPLORAR" : "EXPLORE"}
         </span>
         <div className="flex flex-wrap items-center gap-2">
           <LangToggle variant="phosphor" />
@@ -307,8 +307,8 @@ export default function ExplorePage() {
             </h1>
             <p className="mt-2 text-[10px] leading-relaxed text-cyan-300/80">
               {isEs
-                ? "Todos los NFTs minteados en el protocolo PHASE — con marca de agua. Conectá tu wallet en Chamber para verificar los tuyos."
-                : "All NFTs minted on the PHASE protocol — watermarked. Connect your wallet in Chamber to verify yours."}
+                ? "Todos los NFTs minteados en el protocolo contistell-Phase — con marca de agua. Conectá tu wallet en Chamber para verificar los tuyos."
+                : "All NFTs minted on the contistell-Phase protocol — watermarked. Connect your wallet in Chamber to verify yours."}
             </p>
             {data && (
               <p className="mt-2 font-mono text-[9px] uppercase tracking-[0.2em] text-cyan-500/70">
@@ -461,9 +461,9 @@ cd "/Volumes/SSD PAU /GitHub/P H A S E " && git add app/explore/page.tsx app/das
 - [ ] **Step 1: Replace README.md with this content**
 
 ```markdown
-# PHASE Protocol
+# contistell-Phase Protocol
 
-**PHASE** is a community NFT protocol on **Stellar testnet** — built on Soroban smart contracts, powered by x402 payments, and surfaced through a Next.js terminal-aesthetic web app.
+**contistell-Phase** is a community NFT protocol on **Stellar testnet** — built on Soroban smart contracts, powered by x402 payments, and surfaced through a Next.js terminal-aesthetic web app.
 
 Artists forge collections, the Oracle AI generates on-chain art, and every participant earns a utility NFT on the Stellar ledger.
 
@@ -499,7 +499,7 @@ Artist describes anomaly → Oracle (AI) generates image → x402 payment (PHASE
 
 ### Mercury
 
-PHASE uses **Mercury Classic** as its token indexing layer. When a wallet queries its NFT holdings, Mercury's `GET /events/by-contract` API returns the full mint and transfer event history for the PHASE Soroban contract — resolving ownership in milliseconds without iterating every token ID via raw Soroban RPC.
+contistell-Phase uses **Mercury Classic** as its token indexing layer. When a wallet queries its NFT holdings, Mercury's `GET /events/by-contract` API returns the full mint and transfer event history for the contistell-Phase Soroban contract — resolving ownership in milliseconds without iterating every token ID via raw Soroban RPC.
 
 Mercury is integrated in `lib/mercury-classic.ts`. When `MERCURY_JWT` and `MERCURY_INSTANCE_URL` are set, all `/api/wallet/phase-nfts` queries go through Mercury. Without those env vars, the app falls back to a concurrent Soroban RPC scan (slower but fully functional).
 
@@ -509,7 +509,7 @@ Mercury is integrated in `lib/mercury-classic.ts`. When `MERCURY_JWT` and `MERCU
 
 | Contract | Description |
 |----------|-------------|
-| PHASE Protocol | Core NFT logic — `create_collection`, `initiate_phase`, `settle`, `owner_of`, `token_uri` |
+| contistell-Phase Protocol | Core NFT logic — `create_collection`, `initiate_phase`, `settle`, `owner_of`, `token_uri` |
 | PHASELQ SAC | Stellar Asset Contract wrapping the classic PHASELQ token |
 
 Contract IDs are stored in environment variables — see `.env.local.example`.
@@ -532,7 +532,7 @@ Contract IDs are stored in environment variables — see `.env.local.example`.
 
 | Variable | Required | Description |
 |----------|----------|-------------|
-| `NEXT_PUBLIC_PHASE_CONTRACT_ID` | Yes | PHASE Protocol Soroban contract address |
+| `NEXT_PUBLIC_PHASE_CONTRACT_ID` | Yes | contistell-Phase Protocol Soroban contract address |
 | `NEXT_PUBLIC_TOKEN_ADDRESS` | Yes | PHASELQ SAC contract address |
 | `NEXT_PUBLIC_SITE_URL` | Yes (Vercel) | Public base URL (e.g. `https://www.phasee.xyz`) |
 | `PHASE_ISSUER_SECRET` | Yes | Classic PHASELQ issuer secret — server-only, never exposed |
@@ -552,7 +552,7 @@ Contract IDs are stored in environment variables — see `.env.local.example`.
 
 ---
 
-*PHASE runs on Stellar testnet. Never commit secrets or private keys.*
+*contistell-Phase runs on Stellar testnet. Never commit secrets or private keys.*
 ```
 
 - [ ] **Step 2: Commit**

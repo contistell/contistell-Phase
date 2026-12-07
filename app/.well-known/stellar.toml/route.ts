@@ -29,14 +29,14 @@ export async function GET() {
     .map((r) => {
       const desc =
         r.code === "PHASERLIQ"
-          ? "Legacy PHASERLIQ (classic) liquidity for PHASE settlement flows on testnet."
-          : "PHASELQ utility liquidity token for PHASE settlement flows."
+          ? "Legacy PHASERLIQ (classic) liquidity for contistell-Phase settlement flows on testnet."
+          : "PHASELQ utility liquidity token for contistell-Phase settlement flows."
       return `[[CURRENCIES]]
 code="${r.code}"
 issuer="${r.issuer}"
 script="${r.script}"
 status="test"
-name="Phase Liquidity"
+name="contistell-Phase Liquidity"
 desc="${desc}"
 image="${icon}"
 display_decimals=7`

@@ -3,7 +3,7 @@ import * as assert from "node:assert/strict"
 import { isCustodianReleaseAuthorized } from "@/lib/phase-protocol"
 
 describe("custodian-release multi-claim guard", () => {
-  it("authorizes when the recipient's on-chain phase artifact matches the requested tokenId", () => {
+  it("authorizes when the recipient's on-chain contistell-Phase artifact matches the requested tokenId", () => {
     assert.equal(isCustodianReleaseAuthorized({ tokenId: 42 }, 42), true)
   })
 
@@ -11,7 +11,7 @@ describe("custodian-release multi-claim guard", () => {
     assert.equal(isCustodianReleaseAuthorized({ tokenId: 7 }, 42), false)
   })
 
-  it("rejects when the recipient has no on-chain phase artifact at all", () => {
+  it("rejects when the recipient has no on-chain contistell-Phase artifact at all", () => {
     assert.equal(isCustodianReleaseAuthorized(null, 42), false)
   })
 })

@@ -1,10 +1,10 @@
-# CLAUDE.md — PHASE Project
+# CLAUDE.md — contistell-Phase Project
 
 Project-level instructions for Claude Code. These take priority over default behavior and superpowers skills.
 
 ## Project Overview
 
-PHASE is a Next.js + Soroban testnet application for NFT minting, settlement, and reward distribution on the Stellar network. See `PROJECT_ARCHITECTURE.md` for the full architecture reference.
+contistell-Phase is a Next.js + Soroban testnet application for NFT minting, settlement, and reward distribution on the Stellar network. See `PROJECT_ARCHITECTURE.md` for the full architecture reference.
 
 ## Stack
 

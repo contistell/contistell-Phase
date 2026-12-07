@@ -56,7 +56,7 @@ so two concurrent identical drafts persist once).
 | `lib/forge/prompt-builder.ts` | **Changed.** `buildExhibitionPrompt`; third-party lore is embedded as JSON in an untrusted-data block. |
 | `app/api/narrator/route.ts` | **Ruled out.** The narrator writes the per-artifact lore the curator reads; it is idempotent (never regenerates an existing narrative), so a published wall can never go stale under it. Moving it onto `generateJsonStep` is a separate refactor. |
 | `lib/market-store.ts` | **Changed.** `getWashFlaggedTokenIds` (shared with spike 143's comp queries). |
-| `lib/server-data-paths.ts` | **Ruled out.** Exhibitions live in SQLite (`phase.sqlite3`, already registered), not a new JSON sidecar — a JSON sidecar would make publish-rotates-live non-atomic across instances. |
+| `lib/server-data-paths.ts` | **Ruled out.** Exhibitions live in SQLite (`contistell-Phase.sqlite3`, already registered), not a new JSON sidecar — a JSON sidecar would make publish-rotates-live non-atomic across instances. |
 | `lib/notification-store.ts` | **Changed.** `exhibition_published` type (also wired in `components/notifications-modal.tsx`). |
 | `lib/phase-copy.ts` | **Changed.** `curator` section (EN/ES): fallback title/statement/wall text, statuses, errors, notification text; plus `fillCopy`. |
 | `components/ipfs-display-img.tsx` | **Changed.** Optional `fallback` node rendered when the URI is empty or every gateway failed, so a dead CID keeps its frame in the hang. Default behaviour unchanged. |

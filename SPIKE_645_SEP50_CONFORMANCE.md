@@ -1,7 +1,7 @@
 # Spike 645 — Soroban SEP-50 Full Conformance Checklist + CI Suite
 
 ## Objective
-Ensure the PHASE Soroban contract fully complies with SEP-50 (Stellar Enhancement Proposal 50) NFT standard, with automated conformance tests in CI.
+Ensure the contistell-Phase Soroban contract fully complies with SEP-50 (Stellar Enhancement Proposal 50) NFT standard, with automated conformance tests in CI.
 
 ## Current State
 - Contract implements basic owner_of, token_uri, token_metadata

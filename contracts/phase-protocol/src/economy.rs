@@ -1,4 +1,4 @@
-//! Spikes 694 / 697 / 698 / 699 — economic primitives on top of the PHASE protocol.
+//! Spikes 694 / 697 / 698 / 699 — economic primitives on top of the contistell-Phase protocol.
 //!
 //! - 694 collection coins: per-collection fungible fan token registry, verified-only
 //!   fan-reward mint (one per NFT, ever) and holder burn for redemption.

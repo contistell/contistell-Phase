@@ -162,10 +162,10 @@ describe("phase-180 warehouse formats", () => {
 
     const meta = parquetMetadata(buffer)
     const kv = Object.fromEntries((meta.key_value_metadata ?? []).map((entry) => [entry.key, entry.value]))
-    assert.equal(kv["phase.schema"], WAREHOUSE_SCHEMA)
-    assert.equal(kv["phase.schema_version"], WAREHOUSE_SCHEMA_VERSION)
-    assert.equal(kv["phase.checksum"], manifest.checksum)
-    assert.equal(kv["phase.redacted"], "true")
+    assert.equal(kv["contistell-Phase.schema"], WAREHOUSE_SCHEMA)
+    assert.equal(kv["contistell-Phase.schema_version"], WAREHOUSE_SCHEMA_VERSION)
+    assert.equal(kv["contistell-Phase.checksum"], manifest.checksum)
+    assert.equal(kv["contistell-Phase.redacted"], "true")
 
     const parsed = await parquetReadObjects({ file: buffer })
     assert.equal(parsed.length, 3)

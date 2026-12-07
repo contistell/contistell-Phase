@@ -1,6 +1,6 @@
 # SPIKE INDEX 500–549
 
-This index tracks the first batch of proposed cross-boundary integration spikes for PHASE.
+This index tracks the first batch of proposed cross-boundary integration spikes for contistell-Phase.
 
 Status: seed/index placeholder, not implemented in this branch.
 

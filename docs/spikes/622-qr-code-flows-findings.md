@@ -2,7 +2,7 @@
 
 ## What the issue claimed
 
-The issue noted that PHASE had zero QR support across the entire protocol:
+The issue noted that contistell-Phase had zero QR support across the entire protocol:
 - Receiving assets was limited to displaying a truncated `G...` public key with clipboard copy.
 - Referral quest sharing relied strictly on copying flat strings without visual code generation or share cards.
 - The repository lacked QR matrix generation libraries, camera scan flows via `getUserMedia`, and scanner payload parsers.

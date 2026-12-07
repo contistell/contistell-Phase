@@ -2,7 +2,7 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** Add an optional "narrative world" mode to PHASE collections: creators set a `world_name` + `world_prompt`; an async Gemini narrator generates per-NFT story connections; all stored off-chain in JSON sidecars with zero impact on existing x402 / settle / contract flows.
+**Goal:** Add an optional "narrative world" mode to contistell-Phase collections: creators set a `world_name` + `world_prompt`; an async Gemini narrator generates per-NFT story connections; all stored off-chain in JSON sidecars with zero impact on existing x402 / settle / contract flows.
 
 **Architecture:** Two JSON sidecars (`worldCollections.json`, `worldNarratives.json`) following the existing `serverDataJsonPath` pattern. World config is saved after collection creation. The narrator is triggered lazily from the chamber page on first load — this sidesteps the token_id timing problem (collection is created after forge-agent runs). Forge-agent injects the world_prompt of the creator's current collection into Gemini's system instruction, enabling world-aware lore on subsequent forges.
 
@@ -503,8 +503,8 @@ Find the `systemInstruction` assignment inside `runForgeAgentCore` (around line 
 ```typescript
   const systemInstruction =
     styleMode === "cyber"
-      ? `Eres el Arquitecto del Protocolo PHASE. Escribe una descripción de máximo 2 oraciones técnicas, oscuras, ciberpunk y enigmáticas sobre el siguiente artefacto forjado por el usuario: ${trimmed}`
-      : `Eres el Arquitecto del Protocolo PHASE. Escribe una descripción breve (máximo 2 oraciones) alineada a la idea exacta del usuario, sin imponer estética cyber por defecto: ${trimmed}`
+      ? `Eres el Arquitecto del Protocolo contistell-Phase. Escribe una descripción de máximo 2 oraciones técnicas, oscuras, ciberpunk y enigmáticas sobre el siguiente artefacto forjado por el usuario: ${trimmed}`
+      : `Eres el Arquitecto del Protocolo contistell-Phase. Escribe una descripción breve (máximo 2 oraciones) alineada a la idea exacta del usuario, sin imponer estética cyber por defecto: ${trimmed}`
 ```
 
 Change to:
@@ -513,8 +513,8 @@ Change to:
   const worldContext = worldPrompt ? `Contexto del mundo narrativo: ${worldPrompt}\n\n` : ""
   const systemInstruction =
     styleMode === "cyber"
-      ? `${worldContext}Eres el Arquitecto del Protocolo PHASE. Escribe una descripción de máximo 2 oraciones técnicas, oscuras, ciberpunk y enigmáticas sobre el siguiente artefacto forjado por el usuario: ${trimmed}`
-      : `${worldContext}Eres el Arquitecto del Protocolo PHASE. Escribe una descripción breve (máximo 2 oraciones) alineada a la idea exacta del usuario, sin imponer estética cyber por defecto: ${trimmed}`
+      ? `${worldContext}Eres el Arquitecto del Protocolo contistell-Phase. Escribe una descripción de máximo 2 oraciones técnicas, oscuras, ciberpunk y enigmáticas sobre el siguiente artefacto forjado por el usuario: ${trimmed}`
+      : `${worldContext}Eres el Arquitecto del Protocolo contistell-Phase. Escribe una descripción breve (máximo 2 oraciones) alineada a la idea exacta del usuario, sin imponer estética cyber por defecto: ${trimmed}`
 ```
 
 - [ ] **Step 4: Fetch world prompt in POST handler and pass to runForgeAgentCore**
@@ -1114,4 +1114,4 @@ git commit -m "feat(world): narrative world mode — complete off-chain implemen
 
 **Vercel/serverless:** JSON sidecars write to `os.tmpdir()` on Vercel (same as faucet-claims). World data persists per-instance only. For production persistence, swap `narrative-world-store.ts` to use a database or KV store — the interface stays identical.
 
-**No faucet changes needed:** The faucet mints PHASELQ tokens, not PHASE NFTs. The narrative world mode only applies to PHASE NFT collections. The chamber lazy-generation approach covers all mint paths including any future mint routes without requiring coordination.
+**No faucet changes needed:** The faucet mints PHASELQ tokens, not contistell-Phase NFTs. The narrative world mode only applies to contistell-Phase NFT collections. The chamber lazy-generation approach covers all mint paths including any future mint routes without requiring coordination.

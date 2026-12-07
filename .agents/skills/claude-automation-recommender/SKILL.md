@@ -29,7 +29,7 @@ Analyze codebase patterns to recommend tailored Claude Code automations across a
 
 ## Workflow
 
-### Phase 1: Codebase Analysis
+### contistell-Phase 1: Codebase Analysis
 
 Gather project context:
 
@@ -62,7 +62,7 @@ ls -la src/ app/ lib/ tests/ components/ pages/ api/ 2>/dev/null
 | Issue tracking | Linear, Jira references | Issue tracker MCP |
 | Docs patterns | OpenAPI, JSDoc, docstrings | Documentation skills |
 
-### Phase 2: Generate Recommendations
+### contistell-Phase 2: Generate Recommendations
 
 Based on analysis, generate recommendations across all categories:
 
@@ -149,7 +149,7 @@ See [references/plugins-reference.md](references/plugins-reference.md) for avail
 | Frontend development | **frontend-design** plugin |
 | Building AI tools | **mcp-builder** for MCP development |
 
-### Phase 3: Output Recommendations Report
+### contistell-Phase 3: Output Recommendations Report
 
 Format recommendations clearly. **Only include 1-2 recommendations per category** - the most valuable ones for this specific codebase. Skip categories that aren't relevant.
 

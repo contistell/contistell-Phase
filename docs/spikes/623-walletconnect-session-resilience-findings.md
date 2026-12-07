@@ -7,7 +7,7 @@ The issue noted that WalletConnect integration had multiple critical resilience 
 - The provider heartbeat polled `getAddress` every 30s displaying an expired-session hint without reconnect actions or socket recovery.
 - The repository lacked event listeners for `session_delete`, `session_expire`, and `chainChanged`.
 - There was no chain-switch guard preventing transactions when a mobile wallet was set to a divergent network.
-- Deep-link return flow was missing, leaving mobile users stranded in mobile wallet apps without automatic navigation back to Phase.
+- Deep-link return flow was missing, leaving mobile users stranded in mobile wallet apps without automatic navigation back to contistell-Phase.
 
 ## What the code actually did at spike time
 
@@ -26,14 +26,14 @@ Mobile users connecting via WalletConnect (e.g., LOBSTR or xBull mobile) experie
    - `resolveAllowedChains()` supports both `stellar:testnet` and `stellar:pubnet` aligned with network configuration (`phase-163`).
 
 2. **Session Persistence and Metadata**:
-   - Stores session topic, peer metadata, expiry, and connection timestamp in localStorage (`@PHASE/wc_session_metadata`).
+   - Stores session topic, peer metadata, expiry, and connection timestamp in localStorage (`@contistell-Phase/wc_session_metadata`).
    - `isWcSessionExpired` checks expiry boundaries.
 
 3. **Chain-Switch Guard**:
    - `validateWcChain` ensures active session chain matches application expectations before transaction submission.
 
 4. **Mobile Deep Link Return**:
-   - `recordMobileDeepLinkReturn` and `buildMobileWalletDeepLink` construct universal and app links for Lobstr and xBull to return to Phase smoothly after signing.
+   - `recordMobileDeepLinkReturn` and `buildMobileWalletDeepLink` construct universal and app links for Lobstr and xBull to return to contistell-Phase smoothly after signing.
 
 5. **UI & Banner Integration**:
    - `components/walletconnect-banner.tsx`: Dedicated status bar showing peer wallet, relay connection state, deep link button, and one-click reconnect action.

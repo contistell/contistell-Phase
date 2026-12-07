@@ -2,7 +2,7 @@
 
 ## What the issue claimed / what the code did
 
-- ~40 sidecar keys and `phase.sqlite3` had no snapshot or export code.
+- ~40 sidecar keys and `contistell-Phase.sqlite3` had no snapshot or export code.
 - Each sidecar write is atomic (tmp+rename) but the set is not; a copy of a WAL database is not a consistent image.
 - On Vercel the data root is `os.tmpdir()`, so a cold start can wipe claims, follows, jobs and distributor health.
 - A restore running while `executeDistributorRefill` fires could double-spend.

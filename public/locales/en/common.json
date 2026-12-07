@@ -1,6 +1,6 @@
 {
   "app": {
-    "name": "PHASE",
+    "name": "contistell-Phase",
     "tagline": "Decentralized NFT Marketplace on Stellar",
     "loading": "Loading...",
     "error": "An error occurred",

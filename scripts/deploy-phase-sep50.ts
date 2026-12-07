@@ -133,7 +133,7 @@ function main() {
     envText += `PHASE_PROTOCOL_ID=${contractId}\n`
   }
   writeFileSync(envPath, envText)
-  console.log("Updated .env.local (PHASE protocol ids)")
+  console.log("Updated .env.local (contistell-Phase protocol ids)")
 
   console.log("\nDone. NFTs on the previous contract stay there; this is a new deployment.")
 }

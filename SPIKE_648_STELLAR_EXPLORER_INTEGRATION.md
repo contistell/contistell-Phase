@@ -1,10 +1,10 @@
 # Spike 648 — Stellar Expert & Explorer Deep-Linking + Verification Badges
 
 ## Objective
-Integrate PHASE NFTs with Stellar's ecosystem explorers (Stellar Expert, Soroban Explorer) with deep-links and on-chain verification badges.
+Integrate contistell-Phase NFTs with Stellar's ecosystem explorers (Stellar Expert, Soroban Explorer) with deep-links and on-chain verification badges.
 
 ## Background
-PHASE NFTs currently live on Stellar Soroban but lack discoverable links in community explorers. This spike adds:
+contistell-Phase NFTs currently live on Stellar Soroban but lack discoverable links in community explorers. This spike adds:
 1. Deep-linking support for NFT metadata URLs
 2. Verification badges on explorer displays
 3. Rich metadata rendering in explorer contexts
@@ -13,7 +13,7 @@ PHASE NFTs currently live on Stellar Soroban but lack discoverable links in comm
 
 ### 1. Stellar Expert Integration
 - **Deep-link format**: `https://stellar.expert/explorer/testnet/contract/{CONTRACT_ID}`
-- **Metadata enrichment**: Return `SEP-50-Link` header pointing to PHASE explorer
+- **Metadata enrichment**: Return `SEP-50-Link` header pointing to contistell-Phase explorer
 - **Verification badge**: Signed issuer metadata on-chain
 
 ### 2. NFT Metadata Enrichment
@@ -29,7 +29,7 @@ PHASE NFTs currently live on Stellar Soroban but lack discoverable links in comm
     "collection": "genesis",
     "creator_verified": true
   },
-  "external_url": "https://phase.app/nft/TOKEN_ID",
+  "external_url": "https://contistell-Phase.app/nft/TOKEN_ID",
   "links": {
     "stellar_expert": "https://stellar.expert/explorer/testnet/contract/{CONTRACT_ID}",
     "soroban_explorer": "https://stellar-viewer.app/contract/{CONTRACT_ID}"

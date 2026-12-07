@@ -28,7 +28,7 @@ const TOKEN_CONTRACT_PATH = path.join(__dirname, '../contracts/mock-token/target
 const OPTIMIZED_PATH = path.join(__dirname, '../contracts/mock-token/target/wasm32-unknown-unknown/release/mock_token.optimized.wasm');
 
 async function main() {
-  log.section('PHASE Protocol - Despliegue de Mock Token');
+  log.section('contistell-Phase Protocol - Despliegue de Mock Token');
 
   // Check if wasm file exists
   if (!fs.existsSync(TOKEN_CONTRACT_PATH)) {
@@ -167,7 +167,7 @@ async function main() {
   console.log(`  Contract ID:   ${contractId}`);
   console.log(`  Network:       Testnet`);
   console.log(`  `);
-  console.log(`  ${colors.yellow}Guarda este Contract ID, lo necesitarás para el despliegue de Phase Protocol${colors.reset}`);
+  console.log(`  ${colors.yellow}Guarda este Contract ID, lo necesitarás para el despliegue de contistell-Phase Protocol${colors.reset}`);
 }
 
 main().catch(console.error);

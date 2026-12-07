@@ -1,14 +1,14 @@
-# PHASE Agent Payments — x402 Autonomous Payment Guide
+# contistell-Phase Agent Payments — x402 Autonomous Payment Guide
 
 ## The core concept
 
 > "I pay the agent, the agent works for me."
 
-x402 is the payment layer between AI agents and PHASE's Forge Oracle. The flow is:
+x402 is the payment layer between AI agents and contistell-Phase's Forge Oracle. The flow is:
 
 1. Your agent calls `/api/agent/forge` with a prompt.
 2. The agent's server wallet pays **1.00 PHASELQ** on the Stellar testnet — no human clicks, no browser popup.
-3. The payment is verified on-chain against the PHASE protocol contract.
+3. The payment is verified on-chain against the contistell-Phase protocol contract.
 4. The Forge Oracle generates the artifact (lore + image).
 5. The image is pinned to IPFS.
 6. The response tells you who paid, how much, the on-chain proof, and the generated artifact.
@@ -95,7 +95,7 @@ stellar tx new change-trust \
 
 ### 4. Fund the agent wallet with PHASELQ
 
-Use the PHASE faucet (`/api/faucet`) or transfer from a funded account:
+Use the contistell-Phase faucet (`/api/faucet`) or transfer from a funded account:
 
 ```bash
 curl -X POST https://phasee.xyz/api/faucet \
@@ -188,4 +188,4 @@ Agent ──POST /api/agent/forge──► Server
 Agent ◄── { payer, amountPaid, txHash, imageUrl, lore, ipfsCid }
 ```
 
-The settle transaction calls `settle(payer, token, amount, invoiceId, collectionId)` on the PHASE protocol Soroban contract. The forge-agent verifies this transaction on-chain before running AI generation — no trust in the caller, only ledger truth.
+The settle transaction calls `settle(payer, token, amount, invoiceId, collectionId)` on the contistell-Phase protocol Soroban contract. The forge-agent verifies this transaction on-chain before running AI generation — no trust in the caller, only ledger truth.

@@ -73,12 +73,12 @@ export function CrtCollectionPreview({
   if (duplicateOfTokenId) {
     // Queued + deduped (priority warn) so duplicate notices never clobber
     // concurrent preview navigation messages.
-    toasts.warn(`DUPLICATE_OF_#${duplicateOfTokenId}`, { title: `PHASE · ${collectionName}` })
+    toasts.warn(`DUPLICATE_OF_#${duplicateOfTokenId}`, { title: `contistell-Phase · ${collectionName}` })
   }
 
   if (questExpiryState === "grace") {
     // module #52 (phase-52): grace-window notice, queued/deduped like the duplicate warning.
-    toasts.warn("QUEST_IN_GRACE_PERIOD", { title: `PHASE · ${collectionName}` })
+    toasts.warn("QUEST_IN_GRACE_PERIOD", { title: `contistell-Phase · ${collectionName}` })
   }
 
   const displayAttrs = attributes.filter(
@@ -112,7 +112,7 @@ export function CrtCollectionPreview({
         <header className="flex items-start justify-between">
           <div className="space-y-0.5">
             <p className="text-[10px] tracking-[0.22em] uppercase text-purple-300/70">
-              PHASE: {collectionName}
+              contistell-Phase: {collectionName}
             </p>
             <p className="text-[10px] tracking-[0.22em] uppercase text-purple-400/50">
               PROTOCOL: ARCHIVE_PREVIEW

@@ -41,7 +41,7 @@ and `lib/__tests__/market-profile-views.test.ts` were failing on `main` for the
 same reason and nobody noticed because CI's typecheck/lint steps are
 `continue-on-error`.
 
-Fix: added `sqliteDb: "phase.sqlite3"` to `FILES` (`lib/server-data-paths.ts`).
+Fix: added `sqliteDb: "contistell-Phase.sqlite3"` to `FILES` (`lib/server-data-paths.ts`).
 One line, additive, no migration — this is a missing map entry, not a schema
 change. Confirmed via a full local suite run (Node 22, since `node:sqlite`
 needs ≥22.5): **253 → 269 passing** with the fix in, all 20 new cases among

@@ -1,6 +1,6 @@
 # Performance Optimization Guide
 
-This document outlines the web performance improvements implemented in PHASE, covering font loading, Web Vitals monitoring, edge caching, and route prefetching.
+This document outlines the web performance improvements implemented in contistell-Phase, covering font loading, Web Vitals monitoring, edge caching, and route prefetching.
 
 ## Font Loading Optimization (#515)
 

@@ -1,4 +1,4 @@
-# How PHASE Works
+# How contistell-Phase Works
 
 A technical walkthrough of the payment, minting, and ownership model.
 
@@ -6,11 +6,11 @@ A technical walkthrough of the payment, minting, and ownership model.
 
 ## The core idea
 
-![PHASE protocol phases](assets/diagram-phases.png)
+![contistell-Phase protocol phases](assets/diagram-phases.png)
 
-PHASE enforces a simple rule: **no payment, no artifact**.
+contistell-Phase enforces a simple rule: **no payment, no artifact**.
 
-Every AI-generated NFT in PHASE is the direct result of a verified on-chain payment. The server never runs the AI pipeline speculatively. It never stores a prompt and generates later. The moment the user submits a prompt, the server responds with a payment demand. Only after the Stellar ledger confirms the transaction does the server run Gemini, generate the image, seal the metadata to IPFS, and mint the token on Soroban.
+Every AI-generated NFT in contistell-Phase is the direct result of a verified on-chain payment. The server never runs the AI pipeline speculatively. It never stores a prompt and generates later. The moment the user submits a prompt, the server responds with a payment demand. Only after the Stellar ledger confirms the transaction does the server run Gemini, generate the image, seal the metadata to IPFS, and mint the token on Soroban.
 
 This is not a paywall bolted onto a generation pipeline. It is a generation pipeline that cannot run without a ledger proof.
 
@@ -30,7 +30,7 @@ x402 defines the structure:
 
 On Stellar, x402 is a natural fit because Soroban already has atomic, verifiable token transfers. There is no credit card processor, no subscription layer, and no trust in the server's accounting. The ledger is the receipt.
 
-PHASE implements x402 on `stellar:testnet` using the `x402-stellar` library. The facilitator runs at `/api/x402` and is self-hosted — the server validates its own payment challenges using `useFacilitator` from the SDK.
+contistell-Phase implements x402 on `stellar:testnet` using the `x402-stellar` library. The facilitator runs at `/api/x402` and is self-hosted — the server validates its own payment challenges using `useFacilitator` from the SDK.
 
 ---
 
@@ -105,7 +105,7 @@ The server builds the NFT metadata JSON (SEP-41/50-compatible format) from the G
 
 ### Step 9 — Soroban mint
 
-With the IPFS URI ready, the server calls the PHASE protocol Soroban contract:
+With the IPFS URI ready, the server calls the contistell-Phase protocol Soroban contract:
 
 1. `create_collection(creator, price, uri)` — registers the collection if it doesn't exist
 2. `initiate_phase(collection_id, minter, ipfs_uri)` — mints the NFT
@@ -122,7 +122,7 @@ After minting, the NFT is initially held by the issuer (custodian). The user can
 
 The Chamber (`/chamber`) is the post-mint interface. Given a `?collection=ID` query parameter, it:
 
-- Reads the collection metadata from the PHASE contract
+- Reads the collection metadata from the contistell-Phase contract
 - Checks if the connected wallet has completed settlement (`get_user_phase`)
 - Polls `/api/phase-nft/verify` to confirm on-chain ownership
 - Displays the artifact with `PhaseProtectedPreview` — which applies a watermark when the wallet hasn't verified ownership on-chain
@@ -133,7 +133,7 @@ The Chamber (`/chamber`) is the post-mint interface. Given a `?collection=ID` qu
 
 ## NFT ownership and the SEP-50 interface
 
-PHASE tokens implement the SEP-50 draft NFT interface on Soroban:
+contistell-Phase tokens implement the SEP-50 draft NFT interface on Soroban:
 
 | Function | Signature | Description |
 |---|---|---|
@@ -152,7 +152,7 @@ All `token_id` parameters are `u32` — this is required for Freighter SEP-50 co
 
 ![Wallet indexing logic](assets/diagram-wallet-indexing.png)
 
-When a user opens the Dashboard or Chamber, the app needs to list which NFTs they own. Soroban does not expose a native "tokens owned by address" query. PHASE handles this two ways:
+When a user opens the Dashboard or Chamber, the app needs to list which NFTs they own. Soroban does not expose a native "tokens owned by address" query. contistell-Phase handles this two ways:
 
 **Mercury Classic** (preferred): If `MERCURY_JWT` is configured, the app queries Mercury's REST API for contract events associated with the wallet. This resolves ownership in milliseconds by querying indexed event history rather than simulating RPC calls.
 
@@ -183,7 +183,7 @@ Claims are persisted in a server-side JSON store (`lib/server-data-paths.ts`), w
 
 ## Explore
 
-`/explore` is a public community gallery that shows all minted PHASE artifacts across all wallets.
+`/explore` is a public community gallery that shows all minted contistell-Phase artifacts across all wallets.
 
 `GET /api/explore` scans token IDs from 1 to `total_supply` (capped at `PHASE_EXPLORE_SCAN_CAP`), calls `owner_of` for each in parallel with concurrency limiting, builds metadata for the page slice, and returns paginated results. No wallet connection required.
 
@@ -195,7 +195,7 @@ Claims are persisted in a server-side JSON store (`lib/server-data-paths.ts`), w
 - `ADMIN_SECRET_KEY` or `FAUCET_DISTRIBUTOR_SECRET_KEY` — for faucet payouts
 - `PINATA_JWT` — for IPFS uploads
 - `GOOGLE_AI_STUDIO_API_KEY` — for Gemini
-- The PHASE protocol issuer key (for custodian-release, if applicable)
+- The contistell-Phase protocol issuer key (for custodian-release, if applicable)
 
 **The contract is the authority.** Ownership, collection existence, and settlement status are always read from Soroban — not from the server's JSON store. The JSON store only records claim timestamps to prevent double-claiming faucet rewards.
 

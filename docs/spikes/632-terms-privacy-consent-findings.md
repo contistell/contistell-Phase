@@ -7,7 +7,7 @@
 
 ## Context & Motivation
 
-Prior to this spike, PHASE lacked formal terms-of-service and privacy-policy documents, version tracking, and user consent records. Profile creation and updates were unguarded by legal consent, while UI localization systems lacked legal domain terminology—specifically causing layout and modal truncation issues when Spanish translations expanded ~20% beyond English baseline lengths.
+Prior to this spike, contistell-Phase lacked formal terms-of-service and privacy-policy documents, version tracking, and user consent records. Profile creation and updates were unguarded by legal consent, while UI localization systems lacked legal domain terminology—specifically causing layout and modal truncation issues when Spanish translations expanded ~20% beyond English baseline lengths.
 
 ## Architecture
 
